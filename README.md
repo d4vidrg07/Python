@@ -28,5 +28,6 @@ These are bugs in my own exercises. Each one has a test marked as an expected fa
 
 ## Notes
 
+- The exercises are mine. The tests, the stand-in modules and the CI setup were prepared with the help of AI.
 - `linked-lists/container_base.py` and `oop/course_data.py` are minimal stand-ins. The original base classes and data modules were provided by the course and are not published here.
 - I also write the same kind of programs in Java: see [java-dsa](https://github.com/d4vidrg07/java-dsa).
