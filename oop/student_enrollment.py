@@ -1,74 +1,74 @@
-from asignaturas import Asignaturas
+from course_data import Subjects
 
-class Matricula:
+class Enrollment:
 
-    _total_cerradas = 0
-    _contador_asignaturas = {}
+    _total_closed = 0
+    _subject_counter = {}
 
-    def __init__(self, id_matricula, estudiante):
-        self.__id = id_matricula
-        self.__estudiante = estudiante
-        self.__cerrada = False
-        self.__asignaturas = []
+    def __init__(self, enrollment_id, student):
+        self.__id = enrollment_id
+        self.__student = student
+        self.__closed = False
+        self.__subjects = []
 
     @property
     def id(self):
         return self.__id
 
     @property
-    def estudiante(self):
-        return self.__estudiante
+    def student(self):
+        return self.__student
 
     @property
-    def cerrada(self):
-        return self.__cerrada
+    def closed(self):
+        return self.__closed
 
     @property
-    def creditos_totales(self):
-        return sum(cred for _, cred, _ in self.__asignaturas)
+    def total_credits(self):
+        return sum(credit for _, credit, _ in self.__subjects)
 
     @property
-    def importe_total(self):
-        return sum(cred * precio for _, cred, precio in self.__asignaturas)
+    def total_amount(self):
+        return sum(credit * price for _, credit, price in self.__subjects)
 
-    def matricular(self, codigo_asignatura):
-        if self.__cerrada:
+    def enroll(self, subject_code):
+        if self.__closed:
             raise ValueError
-        datos = Asignaturas.datos(codigo_asignatura)
-        if datos is None:
+        data = Subjects.info(subject_code)
+        if data is None:
             raise ValueError
-        if codigo_asignatura in [cod for cod, _, _ in self.__asignaturas]:
+        if subject_code in [code for code, _, _ in self.__subjects]:
             raise ValueError
-        _, creditos, precio = datos
-        if self.creditos_totales + creditos > 30:
+        _, credits, price = data
+        if self.total_credits + credits > 30:
             raise ValueError
-        self.__asignaturas.append((codigo_asignatura, creditos, precio))
+        self.__subjects.append((subject_code, credits, price))
 
-    def cerrar(self):
-        if self.__cerrada:
+    def close(self):
+        if self.__closed:
             raise ValueError
-        if not self.__asignaturas:
+        if not self.__subjects:
             raise ValueError
-        self.__cerrada = True
-        Matricula._total_cerradas += 1
-        for codigo, _, _ in self.__asignaturas:
-            Matricula._contador_asignaturas[codigo] = (
-                Matricula._contador_asignaturas.get(codigo, 0) + 1
+        self.__closed = True
+        Enrollment._total_closed += 1
+        for code, _, _ in self.__subjects:
+            Enrollment._subject_counter[code] = (
+                Enrollment._subject_counter.get(code, 0) + 1
             )
 
-    def asignaturas_matriculadas(self):
-        return [cod for cod, _, _ in self.__asignaturas]
+    def enrolled_subjects(self):
+        return [code for code, _, _ in self.__subjects]
 
     def __str__(self):
-        estado = "Cerrada" if self.__cerrada else "Abierta"
-        return (f"Matricula {self.__id} de {self.__estudiante}: "
-                f"{len(self.__asignaturas)} asignaturas - {estado} - "
-                f"{self.creditos_totales} créditos - Importe {self.importe_total:.2f}€")
+        status = "Closed" if self.__closed else "Open"
+        return (f"Enrollment {self.__id} of {self.__student}: "
+                f"{len(self.__subjects)} subjects - {status} - "
+                f"{self.total_credits} credits - Amount {self.total_amount:.2f}€")
 
     @classmethod
-    def total_matriculas(cls):
-        return cls._total_cerradas
+    def total_enrollments(cls):
+        return cls._total_closed
 
     @classmethod
-    def matriculas_asignatura(cls, codigo_asignatura):
-        return cls._contador_asignaturas.get(codigo_asignatura, 0)
+    def enrollments_in(cls, subject_code):
+        return cls._subject_counter.get(subject_code, 0)

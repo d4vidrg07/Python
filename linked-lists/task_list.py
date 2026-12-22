@@ -1,3 +1,6 @@
+from container_base import TaskContainer as BaseContainer
+
+
 class TaskList(BaseContainer):
 
     def __init__(self):
@@ -5,7 +8,7 @@ class TaskList(BaseContainer):
         self._time_spent = 0
 
     def add_task(self, task):
-        new_node = self.Nodo(task)
+        new_node = self.Node(task)
         if self.first is None:
             self.first = new_node
         else:

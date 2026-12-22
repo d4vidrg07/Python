@@ -1,3 +1,6 @@
+from container_base import UrlContainer as ContainerBase
+
+
 class BrowserHistory(ContainerBase):
 
     def __init__(self):

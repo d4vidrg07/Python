@@ -1,75 +1,75 @@
-from productos import Productos
+from course_data import Products
 
-class Pedido:
+class Order:
     # Class attribute to count closed orders
-    __pedidos_cerrados = 0
+    __closed_orders = 0
 
-    def __init__(self, id_pedido, cliente):
-        # Atributos privados (encapsulamiento)
-        self.__id_pedido = id_pedido
-        self.__cliente = cliente
-        self.__abierto = True
-        self.__lineas = [] # List of tuples (product id, quantity)
+    def __init__(self, order_id, customer):
+        # Private attributes (encapsulation)
+        self.__order_id = order_id
+        self.__customer = customer
+        self.__open = True
+        self.__lines = [] # List of tuples (product id, quantity)
 
     @property
     def id(self):
-        return self.__id_pedido
+        return self.__order_id
 
     @property
-    def cliente(self):
-        return self.__cliente
+    def customer(self):
+        return self.__customer
 
     @property
-    def cerrado(self):
+    def closed(self):
         # Returns True if it is NOT open
-        return not self.__abierto
+        return not self.__open
 
     @property
     def total(self):
-        suma_total = 0.0
-        for id_prod, cant in self.__lineas:
-            # We get the product info using the class method Productos.stock
-            info = Productos.stock(id_prod)
+        total_sum = 0.0
+        for product_id, qty in self.__lines:
+            # We get the product info using the class method Products.stock
+            info = Products.stock(product_id)
             if info:
-                # info[1] is the price according to the exercise statement
-                suma_total += info[1] * cant
-        return suma_total
+                # info[1] is the unit price
+                total_sum += info[1] * qty
+        return total_sum
 
-    def agregar(self, id_producto, cantidad=1):
+    def add(self, product_id, quantity=1):
         # 1. Validate type and quantity
-        if not isinstance(cantidad, int) or cantidad < 1:
-            raise ValueError("La cantidad debe ser un entero mayor o igual a 1")
-        
+        if not isinstance(quantity, int) or quantity < 1:
+            raise ValueError("The quantity must be an integer greater than or equal to 1")
+
         # 2. Check whether the order is closed
-        if not self.__abierto:
-            raise ValueError("No se pueden añadir productos a un pedido cerrado")
-        
+        if not self.__open:
+            raise ValueError("Products cannot be added to a closed order")
+
         # 3. Check product availability
-        if Productos.stock(id_producto) is None:
-            raise ValueError(f"El producto {id_producto} no está disponible")
-        
+        if Products.stock(product_id) is None:
+            raise ValueError(f"Product {product_id} is not available")
+
         # We store the line as a tuple
-        self.__lineas.append((id_producto, cantidad))
+        self.__lines.append((product_id, quantity))
 
-    def cerrar(self):
-        if not self.__abierto:
-            raise ValueError("El pedido ya está cerrado")
-        if len(self.__lineas) == 0:
-            raise ValueError("No se puede cerrar un pedido sin líneas")
-        
-        self.__abierto = False
+    def close(self):
+        if not self.__open:
+            raise ValueError("The order is already closed")
+        if len(self.__lines) == 0:
+            raise ValueError("An order without lines cannot be closed")
+
+        self.__open = False
         # Access the class attribute to keep the count
-        Pedido.__pedidos_cerrados += 1
+        Order.__closed_orders += 1
 
-    def lineas_pedido(self):
-        # Returns a copy of the list of lines
-        return self.__lineas
+    def order_lines(self):
+        # Returns the list of lines (the internal list, not a copy)
+        return self.__lines
 
     @classmethod
-    def total_pedidos(cls):
-        return cls.__pedidos_cerrados
+    def total_orders(cls):
+        return cls.__closed_orders
 
     def __str__(self):
-        estado = "Abierto" if self.__abierto else "Cerrado"
-        return (f"Pedido {self.__id_pedido} de {self.__cliente}: "
-                f"{len(self.__lineas)} líneas - {estado} - Total {self.total:.2f}€")
+        status = "Open" if self.__open else "Closed"
+        return (f"Order {self.__order_id} of {self.__customer}: "
+                f"{len(self.__lines)} lines - {status} - Total {self.total:.2f}€")

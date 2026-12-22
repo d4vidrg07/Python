@@ -1,10 +1,9 @@
 from sample_data import data
 
-    """Return (description, date, average) of the exam with the lowest
-    average grade for the given subject, or "NOASIG" / "NOEXAM"."""
-
 
 def get_hardest_exam(data, subject_code):
+    """Return (description, date, average) of the exam with the lowest
+    average grade for the given subject, or "NOASIG" / "NOEXAM"."""
 
     if subject_code not in data[0]:
         return "NOASIG"

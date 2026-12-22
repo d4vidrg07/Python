@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Output of select_strs.py
+exams/select-strs-regex/result.txt

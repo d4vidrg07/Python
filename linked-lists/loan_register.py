@@ -1,3 +1,6 @@
+from container_base import LoanContainer as ContainerBase
+
+
 class LoanRegister(ContainerBase):
 
     def __init__(self):

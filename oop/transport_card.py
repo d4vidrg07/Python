@@ -1,59 +1,57 @@
-class TarjetaTransporte:
-    contador = 1000001
-    _todas_las_tarjetas = []
+class TransportCard:
+    next_number = 1000001
+    _all_cards = []
 
-    def __init__(self, titular):
-        self._titular = titular
-        self._saldo = 0.0
-        self._viajes_realizados = 0
+    def __init__(self, holder):
+        self._holder = holder
+        self._balance = 0.0
+        self._trips_made = 0
 
-        self._numero_tarjeta = f'TT-{TarjetaTransporte.contador}'
-        TarjetaTransporte.contador += 1
-        TarjetaTransporte._todas_las_tarjetas.append(self)
+        self._card_number = f'TC-{TransportCard.next_number}'
+        TransportCard.next_number += 1
+        TransportCard._all_cards.append(self)
 
     @property
-    def numero_tarjeta(self):
-        return self._numero_tarjeta
-    
-    @property
-    def titular(self):
-        return self._titular
-    
-    @property
-    def saldo(self):
-        return self._saldo
-    
-    @property
-    def viajes_realizados(self):
-        return self._viajes_realizados
-    
+    def card_number(self):
+        return self._card_number
 
-    def recargar(self, cantidad):
-        if cantidad <= 0:
+    @property
+    def holder(self):
+        return self._holder
+
+    @property
+    def balance(self):
+        return self._balance
+
+    @property
+    def trips_made(self):
+        return self._trips_made
+
+
+    def top_up(self, amount):
+        if amount <= 0:
             raise ValueError
-        self._saldo += cantidad
-        
-    def viajar(self, costo_viaje):
-        if costo_viaje < 0:
+        self._balance += amount
+
+    def travel(self, trip_cost):
+        if trip_cost < 0:
             raise ValueError
-        if self._saldo < costo_viaje:
+        if self._balance < trip_cost:
             raise ValueError
-        self._saldo -= costo_viaje
-        self._viajes_realizados += 1
+        self._balance -= trip_cost
+        self._trips_made += 1
 
 
     @classmethod
-    def total_tarjetas_emitidas(cls):
-        return len(cls._todas_las_tarjetas)    #it only needs the count
+    def total_cards_issued(cls):
+        return len(cls._all_cards)    #it only needs the count
     @classmethod
-    def viajes_titular(cls, nombre_titular):
-        total_viajes = 0
-        for tarjeta in cls._todas_las_tarjetas:
-            if tarjeta.titular == nombre_titular:
-                total_viajes += tarjeta.viajes_realizados
-        return total_viajes
-    
+    def trips_of(cls, holder_name):
+        total_trips = 0
+        for card in cls._all_cards:
+            if card.holder == holder_name:
+                total_trips += card.trips_made
+        return total_trips
+
     def __str__(self):
-        return f'{self._numero_tarjeta} - Titular: {self._titular}, Saldo: {self._saldo}, Viajes: {self._viajes_realizados}'
-
-
+        return f'{self._card_number} - Holder: {self._holder}, Balance: {self._balance}, Trips: {self._trips_made}'

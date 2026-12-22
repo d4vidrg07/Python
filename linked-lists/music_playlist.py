@@ -1,3 +1,6 @@
+from container_base import SongContainer as ContainerBase
+
+
 class Playlist(ContainerBase):
 
     def __init__(self):
