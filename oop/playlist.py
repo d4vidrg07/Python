@@ -1,62 +1,62 @@
-from canciones import Canciones
+from course_data import Songs
 
 class Playlist:
 
-    _total_privadas = 0
-    _privadas_por_creador = {}
+    _total_private = 0
+    _private_by_creator = {}
 
-    def __init__(self, nombre, creador):
-        self.__nombre = nombre
-        self.__creador = creador
-        self.__publica = True
-        self.__canciones = []
-
-    @property
-    def nombre(self):
-        return self.__nombre
+    def __init__(self, name, creator):
+        self.__name = name
+        self.__creator = creator
+        self.__public = True
+        self.__songs = []
 
     @property
-    def creador(self):
-        return self.__creador
+    def name(self):
+        return self.__name
 
     @property
-    def publica(self):
-        return self.__publica
+    def creator(self):
+        return self.__creator
 
     @property
-    def total_canciones(self):
-        return len(self.__canciones)
+    def public(self):
+        return self.__public
 
     @property
-    def duracion_total(self):
-        return sum(dur for _, dur in self.__canciones)
+    def total_songs(self):
+        return len(self.__songs)
 
-    def agregar(self, codigo_cancion):
-        if not self.__publica:
+    @property
+    def total_duration(self):
+        return sum(dur for _, dur in self.__songs)
+
+    def add(self, song_code):
+        if not self.__public:
             raise ValueError
-        info = Canciones.info(codigo_cancion)
+        info = Songs.info(song_code)
         if info is None:
             raise ValueError
-        _, _, duracion = info
-        self.__canciones.append((codigo_cancion, duracion))
+        _, _, duration = info
+        self.__songs.append((song_code, duration))
 
-    def hacer_privada(self):
-        if not self.__publica:
+    def make_private(self):
+        if not self.__public:
             raise ValueError
-        self.__publica = False
-        Playlist._total_privadas += 1
-        Playlist._privadas_por_creador[self.__creador] = (
-            Playlist._privadas_por_creador.get(self.__creador, 0) + 1
+        self.__public = False
+        Playlist._total_private += 1
+        Playlist._private_by_creator[self.__creator] = (
+            Playlist._private_by_creator.get(self.__creator, 0) + 1
         )
 
     def __str__(self):
-        estado = "Pública" if self.__publica else "Privada"
-        return f"Playlist {self.__nombre} de {self.__creador}: {self.total_canciones} canciones - {estado} - {self.duracion_total}s"
+        status = "Public" if self.__public else "Private"
+        return f"Playlist {self.__name} by {self.__creator}: {self.total_songs} songs - {status} - {self.total_duration}s"
 
     @classmethod
-    def total_playlists_privadas(cls):
-        return cls._total_privadas
+    def total_private_playlists(cls):
+        return cls._total_private
 
     @classmethod
-    def privadas_de(cls, creador):
-        return cls._privadas_por_creador.get(creador, 0)
+    def private_of(cls, creator):
+        return cls._private_by_creator.get(creator, 0)
