@@ -1,15 +1,15 @@
-# Python Portfolio
+# Python
 
-Python exercises and exam solutions from my Computer Engineering degree at ULPGC (University of Las Palmas de Gran Canaria). Everything here is organized by topic.
+Python exercises and a couple of exam solutions from my Computer Engineering degree at ULPGC (University of Las Palmas de Gran Canaria).
 
 ## Contents
 
 | Folder | What it covers |
 |---|---|
-| [`linked-lists/`](linked-lists) | Linked lists written from scratch: a generic singly linked list with insertion at the start, end, any position or in order, plus a browser history (doubly linked), a loan register, a music playlist and a task list. |
-| [`oop/`](oop) | Object-oriented programming: classes, encapsulation with private attributes and properties, class attributes and class methods (bank account, transport card, orders, playlists, student enrollment). |
-| [`algorithms/`](algorithms) | Links to exercises of the Algorithms and Programming course, which live in their own repository. |
-| [`exams/`](exams) | Solutions to exam exercises: nested dictionaries ([`hardest-exam`](exams/hardest-exam)) and regular expressions with text file output ([`select-strs-regex`](exams/select-strs-regex)). |
+| [`linked-lists/`](linked-lists) | A singly linked list, a browser history (doubly linked), a loan register, a music playlist and a task list. |
+| [`oop/`](oop) | Class exercises: bank account, transport card, orders, playlists and student enrollment. |
+| [`algorithms/`](algorithms) | Links to my Algorithms and Programming exercises, which are in another repository. |
+| [`exams/`](exams) | Two exam exercises: [`hardest-exam`](exams/hardest-exam) (dictionaries) and [`select-strs-regex`](exams/select-strs-regex) (regular expressions). |
 
 ## Running the tests
 
@@ -20,7 +20,7 @@ GitHub Actions runs the same tests on every pull request, with Python 3.10 and 3
 
 ## Known issues
 
-These are bugs in my own exercises. Each one has a test marked as an expected failure, so the test suite tells me when it is fixed.
+Bugs I haven't fixed yet. Each one has a test marked as an expected failure.
 
 - `linked-lists/linked_list.py`: `sum_values` never ends on a non-empty list, and `remove_last`, `remove_at`, `remove_value` and `remove_by_type` fail in some edge cases. `split`, `union` and `true_size` are not implemented yet.
 - `oop/bank_account.py`: an account cannot be created, because the counter is declared with one name and used with another.
